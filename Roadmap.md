@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap distinguishes implemented Phase 6 capabilities from follow-up hardening and broader standards-compliance work.
+This roadmap distinguishes implemented capabilities from release preparation and future standards-compliance work.
 
 ## Core Foundation
 
@@ -11,7 +11,7 @@ This roadmap distinguishes implemented Phase 6 capabilities from follow-up harde
 - [x] Synthetic MT103 fixture
 - [x] Python engine scaffold
 - [x] Unit test foundation
-- [x] GitHub Actions CI
+- [x] GitHub Actions CI foundation
 - [x] PACS.008 parser implementation
 - [x] MT103 parser implementation
 - [x] Adapter layer
@@ -38,17 +38,27 @@ This roadmap distinguishes implemented Phase 6 capabilities from follow-up harde
 - [x] Phase 6 technical documentation
 - [x] Phase 6 source merged into `main`
 - [x] Phase 6 documentation merged into `main`
-- [x] Project test suite verified: **66 passed**
 
 ## Phase 6.1 — Hardening and Integration
 
-- [ ] Audit the separate hardening patch against the Phase 6 source in `main`
-- [ ] Reconcile parser API and test compatibility
-- [ ] Add and test MT103 party-field priority handling
-- [ ] Expand malformed-input and edge-case tests
-- [ ] Integrate approved hardening tests into the main test suite
-- [ ] Re-run regression tests and verify compatibility
-- [ ] Update technical documentation after integration
+- [x] Audit the hardening patch against Phase 6 source
+- [x] Reconcile MT103 parser API compatibility
+- [x] Add MT103 party-field parsing and tag-priority handling
+- [x] Add XML byte-limit argument validation
+- [x] Improve malformed XML and CLI input error handling
+- [x] Integrate hardening regression tests into the main test suite
+- [x] Verify combined regression and hardening suite: **92 passed**
+- [x] Update CLI, MT103, testing, and coverage documentation
+- [x] Merge Phase 6.1 hardening into `main`
+
+## Repository Hygiene and Release Preparation
+
+- [x] Separate development test dependencies from runtime requirements
+- [x] Align GitHub Actions workflows on the pytest test suite
+- [x] Ignore known local backup and staging artifacts
+- [ ] Verify all GitHub Actions checks pass on the updated workflow configuration
+- [ ] Review final release contents and limitations
+- [ ] Create the first version tag and pre-release after CI passes
 
 ## Future Development
 
@@ -65,11 +75,11 @@ This roadmap distinguishes implemented Phase 6 capabilities from follow-up harde
 
 ## Scope and Limitations
 
-Phase 6 currently provides local parsing, normalization, validation helpers, state transitions, in-memory audit events, and JSON reporting for synthetic payment-message analysis.
+Phase 6 and Phase 6.1 provide local parsing, normalization, validation helpers, state transitions, in-memory audit events, JSON reporting, and defensive input handling for synthetic payment-message analysis.
 
-The Phase 6 XML parser is defensive and namespace-aware; it is not a substitute for complete ISO 20022 XSD validation. The MT103 module provides field extraction and parsing helpers; it is not a complete FIN specification implementation. The mapping matrix is indicative and requires standards review before being treated as authoritative. Audit events are in-memory, not persistent.
+The Phase 6 XML parser is namespace-aware and applies input-size and DTD/entity checks; it is not a substitute for full ISO 20022 XSD validation. The MT103 module provides field extraction and conservative party-field helpers; it is not a complete FIN specification implementation. The mapping matrix is indicative and requires standards review before being treated as authoritative. Audit events are in-memory, not persistent.
 
 The engine does not connect to banks or the SWIFT network, authenticate bank-originated messages, establish account ownership, prove funds availability, perform settlement, or execute financial transactions.
 
-**Current milestone:** Phase 6 is merged into `main`.  
-**Next milestone:** Phase 6.1 — Hardening and Integration.
+**Current milestone:** Phase 6.1 is merged into `main`.  
+**Next milestone:** Repository hygiene, verified CI, and a clearly scoped pre-release.
