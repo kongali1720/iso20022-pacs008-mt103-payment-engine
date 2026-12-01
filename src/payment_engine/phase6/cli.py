@@ -1,32 +1,47 @@
 """Phase 6 helper CLI; independent of the legacy CLI contract."""
-import argparse, json
+import argparse
+import json
 from pathlib import Path
-from .xml_parser import parse_xml_message
-from .mt103 import parse_mt103_fields, first_field, parse_32a
+from .xml_parser import parse_xml_message, find_first_text
+from .mt103 import parse_mt103_fields, first_field, parse_32a, parse_party_from_fields
 from .schema import NormalizedRecord
 from .validation import validate_record
 from .reporting import build_report, write_json_report
 
+
 def main(argv=None):
-    parser=argparse.ArgumentParser(description='Phase 6 synthetic payment message analysis')
-    parser.add_argument('--format', choices=['PACS008','MT103'], required=True)
+    parser = argparse.ArgumentParser(description='Phase 6 synthetic payment message analysis')
+    parser.add_argument('--format', choices=('PACS008', 'MT103'), required=True)
     parser.add_argument('--input', required=True)
     parser.add_argument('--output', help='Optional JSON report path')
-    args=parser.parse_args(argv)
-    raw=Path(args.input).read_text(encoding='utf-8')
-    if args.format=='PACS008':
-        parsed=parse_xml_message(raw); root=parsed['root']
-        from .xml_parser import find_first_text
-        amount_node=next((n for n in root.iter() if n.tag.rsplit('}',1)[-1] in {'InstdAmt','IntrBkSttlmAmt'}),None)
-        amount=(amount_node.text or '').strip() if amount_node is not None else None
-        currency=amount_node.attrib.get('Ccy') if amount_node is not None else None
-        record=NormalizedRecord(source_format='PACS008',message_type='PACS.008',message_id=find_first_text(root,['MsgId']),transaction_id=find_first_text(root,['TxId']),end_to_end_id=find_first_text(root,['EndToEndId']),amount=amount,currency=currency)
-    else:
-        fields=parse_mt103_fields(raw); f32=parse_32a(first_field(fields,'32A'))
-        record=NormalizedRecord(source_format='MT103',message_type='MT103',message_id=first_field(fields,'20'),transaction_id=first_field(fields,'21'),amount=f32.get('amount') if f32 else None,currency=f32.get('currency') if f32 else None,debtor_name=first_field(fields,'50K','50F','50A'),creditor_name=first_field(fields,'59','59A','59F'))
-    issues=validate_record(record)
-    report=build_report(records=[record],issues=issues,metadata={'input_format':args.format,'input_file':Path(args.input).name})
-    if args.output: write_json_report(report,args.output)
-    print(json.dumps(report,indent=2,default=str))
-    return 0 if not issues else 2
-if __name__=='__main__': raise SystemExit(main())
+    args = parser.parse_args(argv)
+    path = Path(args.input)
+    if not path.is_file():
+        parser.error(f'Input file not found: {path}')
+    try:
+        raw = path.read_text(encoding='utf-8')
+        if args.format == 'PACS008':
+            parsed = parse_xml_message(raw)
+            root = parsed['root']
+            amount_node = next((n for n in root.iter() if n.tag.rsplit('}', 1)[-1] in {'InstdAmt', 'IntrBkSttlmAmt'}), None)
+            amount = (amount_node.text or '').strip() if amount_node is not None else None
+            currency = amount_node.attrib.get('Ccy') if amount_node is not None else None
+            record = NormalizedRecord(source_format='PACS008', message_type='PACS.008', message_id=find_first_text(root, ['MsgId']), transaction_id=find_first_text(root, ['TxId']), end_to_end_id=find_first_text(root, ['EndToEndId']), amount=amount, currency=currency)
+        else:
+            fields = parse_mt103_fields(raw)
+            f32 = parse_32a(first_field(fields, '32A'))
+            debtor = parse_party_from_fields(fields, '50K', '50F', '50A')
+            creditor = parse_party_from_fields(fields, '59', '59A', '59F')
+            record = NormalizedRecord(source_format='MT103', message_type='MT103', message_id=first_field(fields, '20'), transaction_id=first_field(fields, '21'), amount=f32.get('amount') if f32 else None, currency=f32.get('currency') if f32 else None, debtor_name=debtor['name'], creditor_name=creditor['name'])
+        issues = validate_record(record)
+        report = build_report(records=[record], issues=issues, metadata={'input_format': args.format, 'input_file': path.name})
+        if args.output:
+            write_json_report(report, args.output)
+        print(json.dumps(report, indent=2, default=str))
+        return 0 if not issues else 2
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f'phase6_cli_error: {type(exc).__name__}: {exc}')
+        return 2
+
+if __name__ == '__main__':
+    raise SystemExit(main())

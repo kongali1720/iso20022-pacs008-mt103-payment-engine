@@ -11,13 +11,18 @@ def local_name(tag: str) -> str:
 def parse_xml_message(xml_text: str, *, max_bytes: int = 2_000_000):
     if not isinstance(xml_text, str):
         raise XMLMessageError('XML input must be text')
-    if len(xml_text.encode('utf-8')) > max_bytes:
+    if not isinstance(max_bytes, int) or isinstance(max_bytes, bool) or max_bytes <= 0:
+        raise XMLMessageError('max_bytes must be a positive integer')
+    encoded = xml_text.encode('utf-8')
+    if len(encoded) > max_bytes:
         raise XMLMessageError(f'XML input exceeds {max_bytes} bytes')
+    # Conservative lexical blocklist before parsing. DTDs/entities are unnecessary
+    # for this synthetic message analyzer; reject them case-insensitively.
     if '<!DOCTYPE' in xml_text.upper() or '<!ENTITY' in xml_text.upper():
         raise XMLMessageError('DOCTYPE/entity declarations are not accepted')
     try:
         root = ET.fromstring(xml_text)
-    except ET.ParseError as exc:
+    except (ET.ParseError, ValueError) as exc:
         raise XMLMessageError(f'Invalid XML: {exc}') from exc
     return {
         'root_tag': local_name(root.tag),

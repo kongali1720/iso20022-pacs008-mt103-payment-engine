@@ -54,3 +54,14 @@ def parse_party_field(value):
     """
     if value is None:
         return {'account_or_identifier': None, 'name': None, 'lines': []}
+    if not isinstance(value, str):
+        raise TypeError('party field must be text or None')
+    lines = [line.strip() for line in value.splitlines() if line.strip()]
+    account = lines[0] if lines and lines[0].startswith('/') else None
+    name_candidates = lines[1:] if account else lines
+    name = next((line for line in name_candidates if not line.startswith('/')), None)
+    return {'account_or_identifier': account, 'name': name, 'lines': lines}
+
+
+def parse_party_from_fields(fields, *tags):
+    return parse_party_field(first_field(fields, *tags))
