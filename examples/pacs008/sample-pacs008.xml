@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+    <FIToFICstmrCdtTrf>
+        <GrpHdr>
+            <MsgId>SIM-PACS008-20261201-001</MsgId>
+            <CreDtTm>2026-12-01T12:00:00</CreDtTm>
+            <NbOfTxs>1</NbOfTxs>
+        </GrpHdr>
+        <CdtTrfTxInf>
+            <PmtId>
+                <InstrId>SIM-INSTR-001</InstrId>
+                <EndToEndId>SIM-E2E-001</EndToEndId>
+                <TxId>SIM-TX-001</TxId>
+            </PmtId>
+            <IntrBkSttlmAmt Ccy="USD">1250.00</IntrBkSttlmAmt>
+            <Dbtr>
+                <Nm>SYNTHETIC DEBTOR</Nm>
+            </Dbtr>
+            <Cdtr>
+                <Nm>SYNTHETIC CREDITOR</Nm>
+            </Cdtr>
+        </CdtTrfTxInf>
+    </FIToFICstmrCdtTrf>
+</Document>

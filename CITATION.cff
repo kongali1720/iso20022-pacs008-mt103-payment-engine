@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "ISO 20022 pacs.008 & SWIFT MT103 Cross-Border Payment Engine"
+type: software
+authors:
+  - alias: "kongali1720"
+repository-code: "https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine"
+license: MIT
