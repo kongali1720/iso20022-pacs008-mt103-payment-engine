@@ -20,3 +20,23 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+
+# Local generated backup directories (retain locally, do not commit)
+/.phase6-hardening-backup-*/
+/.wiki-phase6-sync-backup-*/
+
+# Local archive bundles and extracted working copies
+/ISO20022_CBPR+_Package_DEUT257387094020_20251211_152230/
+/iso20022-pacs008-mt103-payment-engine-wiki/
+/iso20022-wiki-bulk-pack/
+/iso20022-wiki-source-verified-bulk-pack/
+/phase6_hardening_patch/
+/iso20022-wiki-bulk-pack.zip
+/iso20022-wiki-source-verified-bulk-pack.zip
+/phase6_hardening_patch.zip
+
+# Local generator / installer scripts used during implementation
+/install_phase6_hardening.sh
+/run_phase6.sh
+/run_phase6_hardening.sh
+/sync_wiki_phase6.py

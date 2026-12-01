@@ -142,33 +142,42 @@ Message mapping is context-dependent. Fields should not be assumed to have direc
 
 ```text
 iso20022-pacs008-mt103-payment-engine/
-├── README.md
-├── LICENSE
-├── requirements.txt
-├── .gitignore
+├── .github/
+│   └── workflows/
+│       ├── phase2-quality.yml
+│       ├── phase3-integration.yml
+│       ├── phase4-regression.yml
+│       └── python-ci.yml
 ├── docs/
-│   ├── architecture/
-│   │   └── ARCHITECTURE.md
-│   ├── analysis/
-│   │   └── MESSAGE-ANALYSIS.md
-│   ├── specifications/
-│   │   └── MESSAGE-SCOPE.md
-│   └── security/
-│       └── SECURITY.md
 ├── examples/
-│   ├── pacs008/
-│   │   └── sample-pacs008.xml
-│   └── mt103/
-│       └── sample-mt103.txt
 ├── src/
 │   └── payment_engine/
-│       ├── __init__.py
-│       └── engine.py
+│       ├── adapters/
+│       ├── core/
+│       ├── models/
+│       ├── validation/
+│       ├── phase6/
+│       │   ├── audit.py
+│       │   ├── cli.py
+│       │   ├── mapping.py
+│       │   ├── mt103.py
+│       │   ├── reporting.py
+│       │   ├── schema.py
+│       │   ├── state.py
+│       │   ├── validation.py
+│       │   └── xml_parser.py
+│       ├── cli.py
+│       ├── engine.py
+│       └── integration.py
 ├── tests/
-│   └── test_engine.py
-└── .github/
-    └── workflows/
-        └── python-ci.yml
+│   ├── test_phase6.py
+│   ├── test_phase6_hardening.py
+│   └── test_*.py
+├── requirements.txt
+├── requirements-dev.txt
+├── .gitignore
+├── Roadmap.md
+└── README.md
 ```
 
 ---
@@ -189,17 +198,27 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-## Install
+## Install runtime requirements
+
+The core engine uses the Python standard library:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Test
+## Install development and test requirements
 
 ```bash
-PYTHONPATH=src pytest -v
+python -m pip install -r requirements-dev.txt
 ```
+
+## Run the complete test suite
+
+```bash
+PYTHONPATH=src PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests -q
+```
+
+This runs both the existing `unittest.TestCase` tests and the pytest-based Phase 6 tests.
 
 ---
 
@@ -215,6 +234,15 @@ PYTHONPATH=src python -m payment_engine.engine examples/pacs008/sample-pacs008.x
 
 ```bash
 PYTHONPATH=src python -m payment_engine.engine examples/mt103/sample-mt103.txt
+```
+
+## Phase 6 synthetic analysis CLI
+
+The Phase 6 CLI is separate from the legacy/core CLI:
+
+```bash
+PYTHONPATH=src python -m payment_engine.phase6.cli --format PACS008 --input examples/pacs008/sample-pacs008.xml
+PYTHONPATH=src python -m payment_engine.phase6.cli --format MT103 --input examples/mt103/sample-mt103.txt --output /tmp/mt103-report.json
 ```
 
 ---
@@ -250,35 +278,20 @@ PYTHONPATH=src python -m payment_engine.engine examples/mt103/sample-mt103.txt
 
 # Roadmap
 
-- [x] Project bootstrap
-- [x] Initial architecture
-- [x] README documentation
-- [x] Synthetic XML fixture
-- [x] Synthetic MT103 fixture
-- [x] Python engine scaffold
-- [x] Unit test foundation
-- [x] GitHub Actions CI
-- [x] PACS008 parser implementation
-- [x] MT103 parser implementation
-- [x] Adapter layer
-- [x] Canonical transaction model
-- [x] Basic validation rules
-- [x] Processing pipeline
-- [x] CLI implementation
-- [x] Parser contracts
-- [x] Source-verified technical documentation
-- [x] Phase 5.3 format contract hardening
+- [x] Core engine foundation and parser contracts
+- [x] PACS.008 and synthetic MT103 parser implementation
+- [x] Adapter layer, canonical model, validation, and processing pipeline
+- [x] Phase 6 parser, normalized schema, mapping helpers, state, audit, reporting, and independent CLI
+- [x] Phase 6.1 MT103 party-field and XML/CLI hardening
+- [x] Phase 6 and Phase 6.1 regression tests — **92 passed locally**
+- [x] Technical documentation and roadmap synchronization
+- [x] Align GitHub Actions dependencies and test execution
+- [x] Verify all four GitHub Actions workflows on the release-preparation PR
+- [ ] Merge CI and repository-hygiene updates and verify checks on `main`
+- [ ] Prepare and publish the first versioned pre-release after main CI is green
+- [ ] Expand full ISO 20022 XSD and CBPR+ validation coverage
 
-- [ ] Advanced XML parser
-- [ ] Expanded MT103 parser
-- [ ] Normalized schema development
-- [ ] Advanced validation framework
-- [ ] Mapping research matrix
-- [ ] Expanded transaction state engine
-- [ ] Audit event system
-- [ ] Advanced JSON reporting
-- [ ] CLI enhancements
-- [ ] Expanded test coverage
+See [Roadmap.md](Roadmap.md) for the detailed implementation status and future work.
 
 ---
 

@@ -22,15 +22,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements-dev.txt
 
       - name: Compile source and tests
         run: python -m compileall -q src tests
 
-      - name: Run all tests
+      - name: Run complete test suite
         env:
           PYTHONPATH: src
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest tests -q

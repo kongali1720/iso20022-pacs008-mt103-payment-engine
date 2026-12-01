@@ -22,11 +22,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install test and coverage dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install coverage
+          python -m pip install -r requirements-dev.txt
+          python -m pip install coverage
 
       - name: Compile source and tests
         run: python -m compileall -q src tests
@@ -34,12 +34,12 @@ jobs:
       - name: Run complete test suite
         env:
           PYTHONPATH: src
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest tests -q
 
       - name: Regression coverage report
         env:
           PYTHONPATH: src
         run: |
-          coverage run --source=payment_engine -m unittest discover -s tests
+          coverage run --source=payment_engine -m pytest tests -q
           coverage report -m
           coverage xml
