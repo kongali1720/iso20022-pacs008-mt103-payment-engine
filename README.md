@@ -285,8 +285,10 @@ PYTHONPATH=src python -m payment_engine.phase6.cli --format MT103 --input exampl
 - [x] Phase 6.1 MT103 party-field and XML/CLI hardening
 - [x] Phase 6 and Phase 6.1 regression tests — **92 passed locally**
 - [x] Technical documentation and roadmap synchronization
-- [ ] Verify GitHub Actions after CI dependency/workflow alignment
-- [ ] Prepare and publish the first versioned pre-release after CI is green
+- [x] Align GitHub Actions dependencies and test execution
+- [x] Verify all four GitHub Actions workflows on the release-preparation PR
+- [ ] Merge CI and repository-hygiene updates and verify checks on `main`
+- [ ] Prepare and publish the first versioned pre-release after main CI is green
 - [ ] Expand full ISO 20022 XSD and CBPR+ validation coverage
 
 See [Roadmap.md](Roadmap.md) for the detailed implementation status and future work.
