@@ -1,0 +1,45 @@
+name: Phase 4 Regression Contract
+
+on:
+  push:
+    branches:
+      - feature/phase-4-regression-contract
+  pull_request:
+    branches:
+      - main
+      - feature/phase-3-adapter-integration
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install coverage
+
+      - name: Compile source and tests
+        run: python -m compileall -q src tests
+
+      - name: Run complete test suite
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Regression coverage report
+        env:
+          PYTHONPATH: src
+        run: |
+          coverage run --source=payment_engine -m unittest discover -s tests
+          coverage report -m
+          coverage xml
