@@ -56,11 +56,25 @@ This roadmap distinguishes implemented capabilities from release preparation and
 - [x] Separate development test dependencies from runtime requirements
 - [x] Align GitHub Actions workflows on the pytest test suite
 - [x] Ignore known local backup and staging artifacts
-- [x] Verify all four GitHub Actions workflows pass on the updated PR configuration
-- [x] Review current release scope and limitations
-- [ ] Merge CI and repository-hygiene updates into `main`
-- [ ] Re-verify GitHub Actions on the merged `main` commit
-- [ ] Create the first version tag and pre-release after main CI passes
+- [x] Verify all four GitHub Actions workflows pass on the release-preparation PR
+- [x] Review and document the alpha release scope and limitations
+- [x] Merge CI and repository-hygiene updates into `main` — PR #12
+- [x] Re-verify GitHub Actions on the merged `main` commit
+- [x] Publish the first version tag and pre-release — [v0.1.0-alpha.1](https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine/releases/tag/v0.1.0-alpha.1)
+
+**Published release:** `v0.1.0-alpha.1` — experimental alpha pre-release for development, testing, and technical evaluation. It is not a certification or production-ready banking/payment system.
+
+## Phase 6.2 — ISO 20022 XSD Validation Foundation
+
+**Status:** Planned; implementation has not started.
+
+- [ ] Define the initial PACS.008 message version and schema-validation scope
+- [ ] Review schema source, provenance, versioning, and redistribution/licensing constraints before adding schema assets
+- [ ] Design an optional XSD validation component that can report structured validation results
+- [ ] Add regression fixtures for schema-valid and schema-invalid synthetic XML messages
+- [ ] Cover namespace, missing-required-element, invalid-value, and schema-version mismatch cases
+- [ ] Integrate schema validation into the analysis workflow without changing existing parser behavior by default
+- [ ] Document supported schema versions, validation limitations, and reproducible test instructions
 
 ## Future Development
 
@@ -83,5 +97,5 @@ The Phase 6 XML parser is namespace-aware and applies input-size and DTD/entity 
 
 The engine does not connect to banks or the SWIFT network, authenticate bank-originated messages, establish account ownership, prove funds availability, perform settlement, or execute financial transactions.
 
-**Current milestone:** Phase 6.1 is merged into `main`.  
-**Next milestone:** Repository hygiene, verified CI, and a clearly scoped pre-release.
+**Current milestone:** `v0.1.0-alpha.1` is published as a GitHub pre-release from `main`. Phase 6 and Phase 6.1 are merged; repository hygiene and CI/release preparation are complete.  
+**Next milestone:** Phase 6.2 — ISO 20022 XSD validation foundation.
