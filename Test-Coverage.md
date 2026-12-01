@@ -29,7 +29,9 @@ The project test directory contains:
 ## Verified test run
 After Phase 6.1 was merged into `main`, the complete project test directory reported:
 
-**92 passed in 0.94 seconds** (local WSL run).
+- Local WSL run: **92 passed in 0.94 seconds**.
+- GitHub Actions PR #12, Python 3.11: **92 passed in 0.14 seconds** in the coverage job.
+- GitHub Actions coverage report: **91% line coverage** (`559` statements, `48` missed) for the `payment_engine` source package.
 
 Command:
 
@@ -37,7 +39,7 @@ Command:
 PYTHONPATH=src PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests -q
 ```
 
-This is a passing test count, not a measured line- or branch-coverage percentage.
+The CI coverage percentage is a measured line-coverage result for the configured `payment_engine` source scope. It is not a claim of branch coverage or standards conformance.
 
 ## Coverage limits
 A quantitative coverage percentage should only be reported from a successful coverage run. The tests do not establish full ISO 20022 or SWIFT FIN standards conformance, production reliability, bank connectivity, funds availability, or payment execution.
