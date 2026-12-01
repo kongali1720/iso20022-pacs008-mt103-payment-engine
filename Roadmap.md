@@ -56,9 +56,11 @@ This roadmap distinguishes implemented capabilities from release preparation and
 - [x] Separate development test dependencies from runtime requirements
 - [x] Align GitHub Actions workflows on the pytest test suite
 - [x] Ignore known local backup and staging artifacts
-- [ ] Verify all GitHub Actions checks pass on the updated workflow configuration
-- [ ] Review final release contents and limitations
-- [ ] Create the first version tag and pre-release after CI passes
+- [x] Verify all four GitHub Actions workflows pass on the updated PR configuration
+- [x] Review current release scope and limitations
+- [ ] Merge CI and repository-hygiene updates into `main`
+- [ ] Re-verify GitHub Actions on the merged `main` commit
+- [ ] Create the first version tag and pre-release after main CI passes
 
 ## Future Development
 
