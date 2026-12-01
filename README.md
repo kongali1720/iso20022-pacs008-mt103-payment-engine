@@ -258,14 +258,25 @@ PYTHONPATH=src python -m payment_engine.engine examples/mt103/sample-mt103.txt
 - [x] Python engine scaffold
 - [x] Unit test foundation
 - [x] GitHub Actions CI
+- [x] PACS008 parser implementation
+- [x] MT103 parser implementation
+- [x] Adapter layer
+- [x] Canonical transaction model
+- [x] Basic validation rules
+- [x] Processing pipeline
+- [x] CLI implementation
+- [x] Parser contracts
+- [x] Source-verified technical documentation
+- [x] Phase 5.3 format contract hardening
+
 - [ ] Advanced XML parser
 - [ ] Expanded MT103 parser
 - [ ] Normalized schema development
-- [ ] Validation framework
+- [ ] Advanced validation framework
 - [ ] Mapping research matrix
-- [ ] Transaction state engine
+- [ ] Expanded transaction state engine
 - [ ] Audit event system
-- [ ] JSON reporting
+- [ ] Advanced JSON reporting
 - [ ] CLI enhancements
 - [ ] Expanded test coverage
 

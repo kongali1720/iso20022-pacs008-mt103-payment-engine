@@ -120,5 +120,32 @@ class TestProcessingPipeline(unittest.TestCase):
         self.assertTrue(result.errors)
 
 
+class TestSourceFormatContract(unittest.TestCase):
+
+    def test_invalid_source_format_rejected(self):
+        tx = CanonicalTransaction(
+            transaction_id="FORMAT-INVALID-001",
+            source_format="INVALID",
+            amount=Decimal("100.00"),
+            currency="USD",
+        )
+
+        errors = validate_transaction(tx)
+
+        self.assertIn("source_format is unsupported", errors)
+
+    def test_unknown_source_format_is_allowed(self):
+        tx = CanonicalTransaction(
+            transaction_id="FORMAT-UNKNOWN-001",
+            source_format="UNKNOWN",
+            amount=Decimal("100.00"),
+            currency="USD",
+        )
+
+        errors = validate_transaction(tx)
+
+        self.assertEqual(errors, [])
+
+
 if __name__ == "__main__":
     unittest.main()
