@@ -16,7 +16,9 @@ def validate_transaction(tx: CanonicalTransaction):
     if tx.source_format not in SUPPORTED_FORMATS:
         errors.append("source_format is unsupported")
 
-    if tx.amount is not None:
+    if tx.amount is None:
+        errors.append("amount is required")
+    else:
         try:
             amount = Decimal(str(tx.amount))
             if not amount.is_finite():
@@ -26,9 +28,10 @@ def validate_transaction(tx: CanonicalTransaction):
         except (InvalidOperation, ValueError, TypeError):
             errors.append("amount must be a valid decimal")
 
-    if tx.currency is not None:
-        if not re.fullmatch(r"[A-Z]{3}", tx.currency):
-            errors.append("currency must be a 3-letter uppercase code")
+    if tx.currency is None or not str(tx.currency).strip():
+        errors.append("currency is required")
+    elif not re.fullmatch(r"[A-Z]{3}", str(tx.currency)):
+        errors.append("currency must be a 3-letter uppercase code")
 
     if tx.status not in {
         "RECEIVED",
