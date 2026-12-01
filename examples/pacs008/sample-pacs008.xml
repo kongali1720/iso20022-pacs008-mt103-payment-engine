@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Document>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>SIM-PACS008-20261201-001</MsgId>
-            <CreDtTm>2026-12-01T12:00:00</CreDtTm>
-            <NbOfTxs>1</NbOfTxs>
+            <MsgId>KONGALI1720-PACS008-DEMO-001</MsgId>
         </GrpHdr>
         <CdtTrfTxInf>
             <PmtId>
-                <InstrId>SIM-INSTR-001</InstrId>
-                <EndToEndId>SIM-E2E-001</EndToEndId>
-                <TxId>SIM-TX-001</TxId>
+                <TxId>DEMO-TX-001</TxId>
+                <EndToEndId>DEMO-E2E-001</EndToEndId>
             </PmtId>
             <IntrBkSttlmAmt Ccy="USD">1250.00</IntrBkSttlmAmt>
             <Dbtr>
-                <Nm>SYNTHETIC DEBTOR</Nm>
+                <Nm>SYNTHETIC DEBTOR LTD</Nm>
             </Dbtr>
             <Cdtr>
-                <Nm>SYNTHETIC CREDITOR</Nm>
+                <Nm>SYNTHETIC CREDITOR LTD</Nm>
             </Cdtr>
         </CdtTrfTxInf>
     </FIToFICstmrCdtTrf>
