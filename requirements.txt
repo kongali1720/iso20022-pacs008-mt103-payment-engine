@@ -1,1 +1,2 @@
-pytest>=8.0
+# Core engine uses the Python standard library.
+# Optional developer tooling may be added separately.
