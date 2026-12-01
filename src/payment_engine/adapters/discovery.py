@@ -21,6 +21,9 @@ PARSER_CANDIDATES = {
 
 
 def discover_parser(source_format):
+    if source_format not in PARSER_CANDIDATES:
+        raise ValueError(f"Unsupported source format: {source_format}")
+
     module = importlib.import_module("payment_engine.engine")
 
     for name in PARSER_CANDIDATES[source_format]:
