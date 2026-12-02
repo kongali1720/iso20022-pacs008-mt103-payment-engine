@@ -249,6 +249,27 @@ PYTHONPATH=src python -m payment_engine.phase6.cli --format PACS008 --input exam
 PYTHONPATH=src python -m payment_engine.phase6.cli --format MT103 --input examples/mt103/sample-mt103.txt --output /tmp/mt103-report.json
 ```
 
+## Optional PACS.008 XSD Validation
+
+The XSD validator is an optional layer. It does not change the default parser behavior, and the repository does not bundle an ISO 20022 schema.
+
+Install the optional validation dependency:
+
+```bash
+python -m pip install "lxml>=5.3,<7"
+```
+
+Validate a PACS.008 XML file against a local, self-contained XSD supplied by the developer:
+
+```bash
+PYTHONPATH=src python -m payment_engine.phase6.cli \
+  --format PACS008 \
+  --input examples/pacs008/sample-pacs008.xml \
+  --xsd /path/to/approved-pacs008-schema.xsd
+```
+
+The result is reported in JSON metadata as `xsd_validation`; schema failures produce validation issues and exit code `2`. This first foundation intentionally accepts a single-file local XSD only: external schema imports/includes and remote schema fetching are not resolved. Select the schema version and usage rules for the intended community from the [official ISO 20022 message catalogue](https://www.iso20022.org/catalogue-messages). A successful XSD check establishes structural validity against that supplied schema only; it does not establish community-rule, business-rule, SWIFT, bank, or production compliance.
+
 ---
 
 # Engineering Modules
@@ -294,7 +315,7 @@ PYTHONPATH=src python -m payment_engine.phase6.cli --format MT103 --input exampl
 - [x] Merge CI and repository-hygiene updates into `main` (PR #12)
 - [x] Re-verify GitHub Actions on the merged `main` commit
 - [x] Publish the first versioned pre-release: [v0.1.0-alpha.1](https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine/releases/tag/v0.1.0-alpha.1)
-- [ ] Begin Phase 6.2 — ISO 20022 XSD validation foundation
+- [x] Begin Phase 6.2 — ISO 20022 XSD validation foundation (optional local XSD validator and PACS.008 CLI integration implemented)
 
 The current release is **v0.1.0-alpha.1 (Pre-release)**. See [Roadmap.md](Roadmap.md) for implementation status, limitations, and the Phase 6.2 plan.
 

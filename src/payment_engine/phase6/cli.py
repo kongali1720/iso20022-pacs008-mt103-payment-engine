@@ -7,6 +7,7 @@ from .mt103 import parse_mt103_fields, first_field, parse_32a, parse_party_from_
 from .schema import NormalizedRecord
 from .validation import validate_record
 from .reporting import build_report, write_json_report
+from .xsd_validation import validate_xml_against_xsd
 
 
 def main(argv=None):
@@ -14,13 +15,21 @@ def main(argv=None):
     parser.add_argument('--format', choices=('PACS008', 'MT103'), required=True)
     parser.add_argument('--input', required=True)
     parser.add_argument('--output', help='Optional JSON report path')
+    parser.add_argument('--xsd', help='Optional local XSD file for PACS.008 validation')
     args = parser.parse_args(argv)
+    if args.xsd and args.format != 'PACS008':
+        parser.error('--xsd can only be used with --format PACS008')
     path = Path(args.input)
     if not path.is_file():
         parser.error(f'Input file not found: {path}')
     try:
         raw = path.read_text(encoding='utf-8')
+        metadata = {'input_format': args.format, 'input_file': path.name}
+        xsd_result = None
         if args.format == 'PACS008':
+            if args.xsd:
+                xsd_result = validate_xml_against_xsd(raw, args.xsd)
+                metadata['xsd_validation'] = xsd_result
             parsed = parse_xml_message(raw)
             root = parsed['root']
             amount_node = next((n for n in root.iter() if n.tag.rsplit('}', 1)[-1] in {'InstdAmt', 'IntrBkSttlmAmt'}), None)
@@ -34,7 +43,17 @@ def main(argv=None):
             creditor = parse_party_from_fields(fields, '59', '59A', '59F')
             record = NormalizedRecord(source_format='MT103', message_type='MT103', message_id=first_field(fields, '20'), transaction_id=first_field(fields, '21'), amount=f32.get('amount') if f32 else None, currency=f32.get('currency') if f32 else None, debtor_name=debtor['name'], creditor_name=creditor['name'])
         issues = validate_record(record)
-        report = build_report(records=[record], issues=issues, metadata={'input_format': args.format, 'input_file': path.name})
+        if xsd_result is not None and not xsd_result['valid']:
+            issues.extend(
+                {
+                    'rule_id': 'P6-XSD-001',
+                    'severity': 'ERROR',
+                    'message': item['message'],
+                    'field': 'xml',
+                }
+                for item in xsd_result['issues']
+            )
+        report = build_report(records=[record], issues=issues, metadata=metadata)
         if args.output:
             write_json_report(report, args.output)
         print(json.dumps(report, indent=2, default=str))
