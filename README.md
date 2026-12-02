@@ -29,6 +29,10 @@
 <img src="https://img.shields.io/github/last-commit/kongali1720/iso20022-pacs008-mt103-payment-engine?style=for-the-badge">
 </p>
 
+<p align="center">
+<b>Latest Release: <a href="https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine/releases/tag/v0.1.0-alpha.1">v0.1.0-alpha.1 · Alpha Pre-release</a></b>
+</p>
+
 ---
 
 # Overview
@@ -283,15 +287,16 @@ PYTHONPATH=src python -m payment_engine.phase6.cli --format MT103 --input exampl
 - [x] Adapter layer, canonical model, validation, and processing pipeline
 - [x] Phase 6 parser, normalized schema, mapping helpers, state, audit, reporting, and independent CLI
 - [x] Phase 6.1 MT103 party-field and XML/CLI hardening
-- [x] Phase 6 and Phase 6.1 regression tests — **92 passed locally**
+- [x] Phase 6 and Phase 6.1 regression tests — **92 passed**
 - [x] Technical documentation and roadmap synchronization
 - [x] Align GitHub Actions dependencies and test execution
 - [x] Verify all four GitHub Actions workflows on the release-preparation PR
-- [ ] Merge CI and repository-hygiene updates and verify checks on `main`
-- [ ] Prepare and publish the first versioned pre-release after main CI is green
-- [ ] Expand full ISO 20022 XSD and CBPR+ validation coverage
+- [x] Merge CI and repository-hygiene updates into `main` (PR #12)
+- [x] Re-verify GitHub Actions on the merged `main` commit
+- [x] Publish the first versioned pre-release: [v0.1.0-alpha.1](https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine/releases/tag/v0.1.0-alpha.1)
+- [ ] Begin Phase 6.2 — ISO 20022 XSD validation foundation
 
-See [Roadmap.md](Roadmap.md) for the detailed implementation status and future work.
+The current release is **v0.1.0-alpha.1 (Pre-release)**. See [Roadmap.md](Roadmap.md) for implementation status, limitations, and the Phase 6.2 plan.
 
 ---
 
