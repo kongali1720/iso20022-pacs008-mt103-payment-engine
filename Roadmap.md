@@ -73,6 +73,7 @@ This roadmap distinguishes implemented capabilities from release preparation and
 - [x] Disable network access, DTD loading, and entity resolution in the XSD validation parser
 - [x] Add optional PACS.008 CLI integration through `--xsd`
 - [x] Add synthetic XSD regression tests for valid and invalid XML
+- [x] Verify complete test suite: **102 passed** on Python 3.10, 3.11, and 3.12 (PR #14 CI)
 - [ ] Select the target PACS.008 message version and intended user-community profile
 - [ ] Review schema provenance, versioning, and redistribution/licensing constraints before bundling official schema assets
 - [ ] Add support for approved multi-file schema packages and controlled local imports/includes
