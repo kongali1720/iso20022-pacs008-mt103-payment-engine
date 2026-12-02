@@ -315,7 +315,7 @@ The result is reported in JSON metadata as `xsd_validation`; schema failures pro
 - [x] Merge CI and repository-hygiene updates into `main` (PR #12)
 - [x] Re-verify GitHub Actions on the merged `main` commit
 - [x] Publish the first versioned pre-release: [v0.1.0-alpha.1](https://github.com/kongali1720/iso20022-pacs008-mt103-payment-engine/releases/tag/v0.1.0-alpha.1)
-- [ ] Begin Phase 6.2 — ISO 20022 XSD validation foundation
+- [x] Begin Phase 6.2 — ISO 20022 XSD validation foundation (optional local XSD validator and PACS.008 CLI integration implemented)
 
 The current release is **v0.1.0-alpha.1 (Pre-release)**. See [Roadmap.md](Roadmap.md) for implementation status, limitations, and the Phase 6.2 plan.
 
