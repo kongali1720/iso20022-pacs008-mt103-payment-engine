@@ -40,3 +40,6 @@ dist/
 /run_phase6.sh
 /run_phase6_hardening.sh
 /sync_wiki_phase6.py
+
+# Downloaded official ISO 20022 schema assets (local only)
+/schemas/official/
