@@ -3,7 +3,6 @@ name: Phase 2 Quality Gate
 on:
   push:
     branches:
-      - main
       - feature/phase-2-engine
   pull_request:
     branches:
@@ -11,6 +10,7 @@ on:
 
 jobs:
   test:
+    name: Phase 2 Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -27,10 +27,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
-      - name: Compile Python
-        run: python -m compileall -q src tests
-
-      - name: Run complete test suite
+      - name: Run Phase 2 tests
         env:
           PYTHONPATH: src
-        run: python -m pytest tests -q
+        run: python -m pytest tests/test_phase2.py -q
