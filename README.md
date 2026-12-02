@@ -268,7 +268,51 @@ PYTHONPATH=src python -m payment_engine.phase6.cli \
   --xsd /path/to/approved-pacs008-schema.xsd
 ```
 
-The result is reported in JSON metadata as `xsd_validation`; schema failures produce validation issues and exit code `2`. This first foundation intentionally accepts a single-file local XSD only: external schema imports/includes and remote schema fetching are not resolved. Select the schema version and usage rules for the intended community from the [official ISO 20022 message catalogue](https://www.iso20022.org/catalogue-messages). A successful XSD check establishes structural validity against that supplied schema only; it does not establish community-rule, business-rule, SWIFT, bank, or production compliance.
+The result is reported in JSON metadata as `xsd_validation`; schema failures produce validation issues and exit code `2`. The validator supports a single local XSD or a local schema package with relative imports/includes contained within the selected schema directory. Remote schema references, absolute paths, and path traversal are rejected. Select the schema version and usage rules for the intended community from the [official ISO 20022 message catalogue](https://www.iso20022.org/catalogue-messages). A successful XSD check establishes structural validity against that supplied schema only; it does not establish community-rule, business-rule, SWIFT, bank, or production compliance.
+
+---
+
+# Official PACS.008 XSD Profiles
+
+Fetch the official ISO 20022 schemas locally:
+
+```bash
+bash scripts/fetch_official_pacs008_xsds.sh
+```
+
+Available profiles:
+
+| CLI profile | Base message version | Purpose |
+|---|---|---|
+| `iso-current-v14` | `pacs.008.001.14` | Current ISO 20022 catalogue definition |
+| `cbprplus-base-v08` | `pacs.008.001.08` | CBPR+ base message version |
+
+Example using the current ISO catalogue version:
+
+```bash
+PYTHONPATH=src python -m payment_engine.phase6.cli \
+  --format PACS008 \
+  --input /path/to/synthetic-pacs008.xml \
+  --xsd-profile iso-current-v14
+```
+
+Example using the CBPR+ base-message XSD:
+
+```bash
+PYTHONPATH=src python -m payment_engine.phase6.cli \
+  --format PACS008 \
+  --input /path/to/synthetic-cbprplus-pacs008.xml \
+  --xsd-profile cbprplus-base-v08
+```
+
+The downloaded XSD files and their SHA256 provenance manifest are stored under
+`schemas/official/`. This directory is intentionally excluded from Git; each
+developer fetches the published schema files from the ISO 20022 catalogue.
+
+**Important:** The CBPR+ profile here means structural validation against the
+`pacs.008.001.08` base XSD. It does not validate every CBPR+ Usage Guideline,
+SR2026 change request, network rule, bank rule, or production requirement.
+Those rules require a separate community-specific validation layer.
 
 ---
 
