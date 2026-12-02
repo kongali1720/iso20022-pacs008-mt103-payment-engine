@@ -17,6 +17,15 @@ MINIMAL_XSD = """<?xml version="1.0" encoding="UTF-8"?>
     <xs:complexType>
       <xs:sequence>
         <xs:element name="MessageId" type="xs:string"/>
+        <xs:element name="InstdAmt">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:decimal">
+                <xs:attribute name="Ccy" type="xs:string" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -33,7 +42,7 @@ def write_schema(tmp_path: Path, content: str = MINIMAL_XSD) -> Path:
 def test_xsd_accepts_schema_valid_xml(tmp_path):
     schema = write_schema(tmp_path)
     result = validate_xml_against_xsd(
-        "<Document><MessageId>MSG-001</MessageId></Document>",
+        "<Document><MessageId>MSG-001</MessageId><InstdAmt Ccy=\"USD\">10.00</InstdAmt></Document>",
         schema,
     )
     assert result["valid"] is True
@@ -89,7 +98,7 @@ def test_xsd_xml_uses_existing_dtd_protection(tmp_path):
 def test_xsd_cli_records_validation_result(tmp_path, capsys):
     schema = write_schema(tmp_path)
     xml_file = tmp_path / "valid.xml"
-    xml_file.write_text("<Document><MessageId>MSG-001</MessageId></Document>", encoding="utf-8")
+    xml_file.write_text("<Document><MessageId>MSG-001</MessageId><InstdAmt Ccy=\"USD\">10.00</InstdAmt></Document>", encoding="utf-8")
 
     exit_code = main([
         "--format", "PACS008",
