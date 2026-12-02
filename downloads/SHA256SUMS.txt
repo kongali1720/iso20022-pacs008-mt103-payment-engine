@@ -1,0 +1,16 @@
+# SHA-256 reference checksums
+#
+# The checksum below was calculated from the local PACS.008.001.14 XSD
+# after inspection of two ISO archive packages. The two local copies
+# were byte-identical.
+#
+# The official XSD is intentionally NOT stored in this repository.
+# Download the matching file from the ISO 20022 catalogue, place it at
+# the path shown below, then run:
+#
+#   sha256sum -c downloads/SHA256SUMS.txt
+#
+# A mismatch means the bytes differ from the inspected local copy.
+# Re-check the source version, namespace, and retrieval details before
+# treating the file as the same artefact.
+e054014aabeb99ba0a59ddaaa9d925eb717f3c75e591551f246bddebc0764306  schemas/official/iso-current-v14/pacs.008.001.14.xsd
