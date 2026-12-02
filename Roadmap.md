@@ -66,14 +66,17 @@ This roadmap distinguishes implemented capabilities from release preparation and
 
 ## Phase 6.2 — ISO 20022 XSD Validation Foundation
 
-**Status:** Planned; implementation has not started.
+**Status:** Initial local-schema validation foundation implemented on `feature/phase-6.2-xsd-validation`; authoritative ISO 20022 schema selection and community-specific coverage remain open.
 
-- [ ] Define the initial PACS.008 message version and schema-validation scope
-- [ ] Review schema source, provenance, versioning, and redistribution/licensing constraints before adding schema assets
-- [ ] Design an optional XSD validation component that can report structured validation results
-- [ ] Add regression fixtures for schema-valid and schema-invalid synthetic XML messages
-- [ ] Cover namespace, missing-required-element, invalid-value, and schema-version mismatch cases
-- [ ] Integrate schema validation into the analysis workflow without changing existing parser behavior by default
+- [x] Add an optional XSD validation module without changing the default Phase 6 XML parser
+- [x] Accept a caller-supplied local, self-contained XSD file
+- [x] Disable network access, DTD loading, and entity resolution in the XSD validation parser
+- [x] Add optional PACS.008 CLI integration through `--xsd`
+- [x] Add synthetic XSD regression tests for valid and invalid XML
+- [ ] Select the target PACS.008 message version and intended user-community profile
+- [ ] Review schema provenance, versioning, and redistribution/licensing constraints before bundling official schema assets
+- [ ] Add support for approved multi-file schema packages and controlled local imports/includes
+- [ ] Expand tests against the selected authoritative PACS.008 schema and relevant usage guidelines
 - [ ] Document supported schema versions, validation limitations, and reproducible test instructions
 
 ## Future Development
