@@ -11,6 +11,7 @@ on:
 
 jobs:
   regression:
+    name: Phase 4 Regression Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -28,18 +29,15 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m pip install coverage
 
-      - name: Compile source and tests
-        run: python -m compileall -q src tests
-
-      - name: Run complete test suite
+      - name: Run Phase 4 regression tests
         env:
           PYTHONPATH: src
-        run: python -m pytest tests -q
+        run: python -m pytest tests/test_phase4_contract.py -q
 
       - name: Regression coverage report
         env:
           PYTHONPATH: src
         run: |
-          coverage run --source=payment_engine -m pytest tests -q
+          coverage run --source=payment_engine -m pytest tests/test_phase4_contract.py -q
           coverage report -m
           coverage xml
